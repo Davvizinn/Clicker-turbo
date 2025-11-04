@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clicker Turbo - Demo</title>
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#ffd166;--muted:#94a3b8}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#07102a 0%, #071225 100%);color:#fff}
+    .wrap{max-width:900px;margin:24px auto;padding:18px}
+    header{display:flex;gap:12px;align-items:center}
+    h1{margin:0;font-size:20px}
+    .game{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:18px}
+    .board{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+    .large-btn{display:flex;align-items:center;justify-content:center;height:220px;border-radius:10px;background:linear-gradient(180deg,#1b2436,#111827);cursor:pointer;font-size:36px}
+    .meta{display:flex;flex-direction:column;gap:10px}
+    .small{background:#0b1220;padding:12px;border-radius:8px}
+    .ads{background:#0b1220;border:2px dashed #223;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--muted)}
+    .shop{display:flex;flex-direction:column;gap:8px}
+    button{padding:10px 12px;border-radius:8px;border:0;cursor:pointer}
+    .cta{background:var(--accent);color:#081227;font-weight:700}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .log{font-size:13px;color:var(--muted);white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><h1>Clicker Turbo — DEMO</h1></header>
+    <div class="board">
+      <div class="large-btn" id="clickBtn">💥 CLICK</div>
+      <p>Pontos: <span id="score">0</span> | Moedas: <span id="coins">0</span></p>
+      <button id="watchAd">Assistir anúncio (simulado)</button>
+      <button id="reset">Resetar</button>
+      <p id="log">Log do jogo: pronto.</p>
+    </div>
+  </div>
+<script>
+let score=0,coins=0;
+const s=document.getElementById('score'),c=document.getElementById('coins'),l=document.getElementById('log');
+function update(){s.textContent=score;c.textContent=coins;}
+document.getElementById('clickBtn').onclick=()=>{score++;if(score%10===0){coins++;}update();}
+document.getElementById('watchAd').onclick=()=>{l.textContent='Assistindo anúncio...';setTimeout(()=>{coins+=10;update();l.textContent='+10 moedas!';},1500);}
+document.getElementById('reset').onclick=()=>{score=0;coins=0;update();}
+</script>
+</body>
+</html>
